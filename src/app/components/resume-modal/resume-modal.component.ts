@@ -42,7 +42,7 @@ import { CommonModule } from '@angular/common';
               <a href="https://linkedin.com/in/sarvesh-nirhali" target="_blank" rel="noopener noreferrer">linkedin.com/in/sarvesh-nirhali</a> &nbsp;|&nbsp;
               <a href="https://github.com/Sarvesh1125" target="_blank" rel="noopener noreferrer">github.com/Sarvesh1125</a>
               <br />
-              <a class="cv-portfolio-link" href="https://portfolio-virid-eight-12.vercel.app/" target="_blank" rel="noopener noreferrer">https://portfolio-virid-eight-12.vercel.app/</a>
+              <a class="cv-portfolio-link" href="https://sarvesh1125-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">sarvesh1125-portfolio.vercel.app</a>
               &nbsp;|&nbsp; Ahmednagar, India
             </p>
           </div>

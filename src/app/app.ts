@@ -1020,7 +1020,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   downloadResumeTxt(): void {
     const resumeText = `Sarvesh Makarand Nirhali
 +91 88306 53287 | saraveshnirhali@gmail.com | linkedin.com/in/sarvesh-nirhali | github.com/Sarvesh1125
-https://portfolio-virid-eight-12.vercel.app/ | Ahmednagar, India
+sarvesh1125-portfolio.vercel.app | Ahmednagar, India
 
 SUMMARY
 Full-stack engineer with hands-on experience building and shipping React + TypeScript + Node.js applications end-to-end. Comfortable owning the entire product lifecycle - from system architecture and API design to AI/LLM integrations and database management. Experienced collaborating with UX/UI designers and driving MVP delivery in fast-paced environments. Backed by real internship experience, national hackathon wins, and production-deployed projects.

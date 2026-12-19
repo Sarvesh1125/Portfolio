@@ -153,7 +153,7 @@ describe('App', () => {
     fixture.detectChanges();
     expect(app.isResumeModalOpen()).toBe(true);
     const resumePaper = (fixture.nativeElement as HTMLElement).querySelector('#printableResume');
-    expect(resumePaper?.textContent).toContain('https://portfolio-virid-eight-12.vercel.app/');
+    expect(resumePaper?.textContent).toContain('sarvesh1125-portfolio.vercel.app');
     expect(resumePaper?.textContent).toContain('Built full-stack platform for hereditary disease risk assessment');
     expect(resumePaper?.textContent).toContain('Plan to add database support for students, instructors and admin users, notifications.');
 
