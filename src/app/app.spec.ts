@@ -152,10 +152,11 @@ describe('App', () => {
     app.openResumeModal();
     fixture.detectChanges();
     expect(app.isResumeModalOpen()).toBe(true);
-    const resumePaper = (fixture.nativeElement as HTMLElement).querySelector('#printableResume');
-    expect(resumePaper?.textContent).toContain('sarvesh1125-portfolio.vercel.app');
-    expect(resumePaper?.textContent).toContain('Built full-stack platform for hereditary disease risk assessment');
-    expect(resumePaper?.textContent).toContain('Plan to add database support for students, instructors and admin users, notifications.');
+    const host = fixture.nativeElement as HTMLElement;
+    const pdfIframe = host.querySelector('iframe.pdf-viewer-frame') as HTMLIFrameElement | null;
+    const downloadLink = host.querySelector('a[download="Sarvesh_Makarand_Nirhali_Resume.pdf"]');
+    expect(pdfIframe).toBeTruthy();
+    expect(downloadLink).toBeTruthy();
 
     app.closeResumeModal();
     expect(app.isResumeModalOpen()).toBe(false);
