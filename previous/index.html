@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sarvesh Nirhali - Computer Science Engineering Student & Full-Stack Developer. Dynamic Portfolio showcasing web applications, C++ systems, and technical skills.">
+    <meta name="keywords" content="Sarvesh Nirhali, Portfolio, Web Developer, Computer Science, Frontend, Full Stack, Software Engineer">
+    <meta name="author" content="Sarvesh Nirhali">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Sarvesh Nirhali | CSE Student & Developer Portfolio">
+    <meta property="og:description" content="Explore interactive projects, skills, and engineering milestones.">
+    <meta property="og:type" content="website">
+
+    <title>Sarvesh Nirhali | Portfolio & Developer Showcase</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+
+    <!-- Mouse Interactive Spotlight Glow -->
+    <div id="cursorSpotlight" class="cursor-spotlight"></div>
+
+    <!-- Interactive Canvas Particle Constellation -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-text">Sarvesh</span>
+                <span class="logo-accent">.dev</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#about" class="nav-link"><i class="fa-solid fa-user"></i> About</a>
+                <a href="#skills" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Skills</a>
+                <a href="#projects" class="nav-link"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+                <a href="#timeline" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Journey</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </nav>
+
+            <!-- Header Action Controls -->
+            <div class="header-actions">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+
+                <!-- Resume / Action Button -->
+                <a href="#contact" class="btn btn-outline nav-cta">Let's Talk</a>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+            
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge reveal-fade">
+                        <span class="status-dot"></span> Available for Projects & Internships
+                    </div>
+
+                    <h1 class="hero-title reveal-fade">
+                        Hi, I'm <span class="gradient-text">Sarvesh Nirhali</span>
+                    </h1>
+
+                    <div class="hero-subtitle reveal-fade">
+                        <span class="subtitle-label">I am a</span>
+                        <span id="typedText" class="typed-text"></span>
+                        <span class="typing-cursor">|</span>
+                    </div>
+
+                    <p class="hero-description reveal-fade">
+                        Computer Science Engineering student passionate about crafting dynamic, modern web experiences, solving real-world computational challenges, and engineering robust software solutions.
+                    </p>
+
+                    <div class="hero-buttons reveal-fade">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore My Work</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-glass">
+                            <span>Get In Touch</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </a>
+                        <a href="mailto:sarvesh.work18@gmail.com" class="btn btn-icon" title="Email Direct" aria-label="Send Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+
+                    <!-- Social Media Quick Links -->
+                    <div class="hero-socials reveal-fade">
+                        <span class="social-label">Connect:</span>
+                        <div class="social-icons">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="mailto:sarvesh.work18@gmail.com" class="social-link" title="sarvesh.work18@gmail.com">
+                                <i class="fa-solid fa-at"></i>
+                            </a>
+                            <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="social-link" title="LeetCode / Coding">
+                                <i class="fa-solid fa-code"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual / Floating Tech Card -->
+                <div class="hero-visual reveal-scale">
+                    <div class="code-card glass-card">
+                        <div class="code-card-header">
+                            <div class="window-controls">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="card-filename">sarvesh_profile.js</span>
+                            <span class="badge-mini">ES6+</span>
+                        </div>
+                        <div class="code-card-body">
+                            <pre><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = {
+  <span class="code-prop">name</span>: <span class="code-string">"Sarvesh Nirhali"</span>,
+  <span class="code-prop">role</span>: <span class="code-string">"Full-Stack Developer"</span>,
+  <span class="code-prop">degree</span>: <span class="code-string">"B.Tech CSE (5th Sem)"</span>,
+  <span class="code-prop">passions</span>: [
+    <span class="code-string">"Modern Web Apps"</span>,
+    <span class="code-string">"Algorithm Design"</span>,
+    <span class="code-string">"Fluid UI/UX"</span>
+  ],
+  <span class="code-prop">currentFocus</span>: <span class="code-string">"High-Performance Frontends"</span>,
+  <span class="code-prop">status</span>: <span class="code-string">"Ready to Build & Scale 🚀"</span>
+};</code></pre>
+                        </div>
+                        <div class="floating-pill pill-1">
+                            <i class="fa-brands fa-js"></i> JavaScript
+                        </div>
+                        <div class="floating-pill pill-2">
+                            <i class="fa-brands fa-python"></i> Python
+                        </div>
+                        <div class="floating-pill pill-3">
+                            <i class="fa-solid fa-database"></i> SQL & Mongo
+                        </div>
+                        <div class="floating-pill pill-4">
+                            <i class="fa-solid fa-microchip"></i> C++
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <a href="#about" class="scroll-down-indicator" aria-label="Scroll Down">
+                <span class="mouse-icon">
+                    <span class="mouse-wheel"></span>
+                </span>
+                <span class="scroll-text">Scroll Down</span>
+            </a>
+        </section>
+
+        <!-- Dynamic Counter Stats Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card glass-card reveal-up">
+                    <div class="stat-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-plus">+</div>
+                    <p class="stat-label">Technologies Mastered</p>
+                </div>
+                <div class="stat-card glass-card reveal-up" style="animation-delay: 0.1s">
+                    <div class="stat-icon"><i class="fa-solid fa-laptop-file"></i></div>
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-plus">+</div>
+                    <p class="stat-label">Projects Completed</p>
+                </div>
+                <div class="stat-card glass-card reveal-up" style="animation-delay: 0.2s">
+                    <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-plus">+</div>
+                    <p class="stat-label">Hours of Coding</p>
+                </div>
+                <div class="stat-card glass-card reveal-up" style="animation-delay: 0.3s">
+                    <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-plus">%</div>
+                    <p class="stat-label">Dedication & Passion</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="section-header reveal-fade">
+                    <span class="section-eyebrow">Discover My Story</span>
+                    <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-visual reveal-scale">
+                        <div class="about-avatar-wrapper">
+                            <div class="avatar-glow"></div>
+                            <div class="avatar-card glass-card">
+                                <div class="avatar-icon-large">
+                                    <i class="fa-solid fa-user-astronaut"></i>
+                                </div>
+                                <div class="avatar-badge">
+                                    <i class="fa-solid fa-circle-check"></i> 5th Sem CSE
+                                </div>
+                                <h3 class="avatar-name">Sarvesh Nirhali</h3>
+                                <p class="avatar-sub">Tech Innovator & Problem Solver</p>
+                                <div class="avatar-tags">
+                                    <span>Web Dev</span>
+                                    <span>C++</span>
+                                    <span>Database</span>
+                                    <span>Algorithms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-text-content reveal-fade">
+                        <h3 class="about-heading">
+                            Crafting clean code & solving complex problems with <span class="text-accent">passion</span>.
+                        </h3>
+                        <p class="about-desc">
+                            I am a Computer Science Engineering student currently in my 5th semester. I possess a strong foundation in core computer science disciplines, full-stack web development, and database architecture.
+                        </p>
+                        <p class="about-desc">
+                            My journey began with curiosity about how the web operates, which quickly evolved into building dynamic, highly animated web interfaces and robust software applications. I enjoy converting complex requirements into elegant, high-performance, and intuitive digital solutions.
+                        </p>
+
+                        <!-- Key Pillars Grid -->
+                        <div class="about-pillars">
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                <div>
+                                    <h4>Modern UI & Animations</h4>
+                                    <p>Crafting responsive, animated, and engaging user experiences.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-gears"></i></div>
+                                <div>
+                                    <h4>Solid Core CS Principles</h4>
+                                    <p>Proficient in Data Structures, Object-Oriented Design, and C++.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-database"></i></div>
+                                <div>
+                                    <h4>Data & Backend Knowledge</h4>
+                                    <p>Hands-on experience with SQL relational queries and NoSQL MongoDB.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <div>
+                                    <h4>Fast Learner & Adaptable</h4>
+                                    <p>Constantly upskilling with emerging tech stacks and best practices.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Info list -->
+                        <div class="about-quick-info">
+                            <div class="info-item">
+                                <span class="info-label">Degree:</span>
+                                <span class="info-val">B.Tech in CSE</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-val">sarvesh.work18@gmail.com</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Location:</span>
+                                <span class="info-val">India</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Availability:</span>
+                                <span class="info-val highlight">Open for Internships</span>
+                            </div>
+                        </div>
+
+                        <div class="about-actions">
+                            <a href="#contact" class="btn btn-primary">
+                                <i class="fa-solid fa-handshake"></i> Let's Collaborate
+                            </a>
+                            <button id="copyEmailBtn" class="btn btn-glass" data-email="sarvesh.work18@gmail.com">
+                                <i class="fa-regular fa-copy"></i>
+                                <span class="btn-text">Copy Email</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <div class="section-container">
+                <div class="section-header reveal-fade">
+                    <span class="section-eyebrow">Technical Competencies</span>
+                    <h2 class="section-title">My <span class="gradient-text">Skills</span> & Toolkit</h2>
+                    <div class="section-line"></div>
+                    <p class="section-subtitle">A balanced blend of frontend design, programming languages, database management, and development workflows.</p>
+                </div>
+
+                <!-- Skills Category Tabs -->
+                <div class="skills-tabs reveal-fade">
+                    <button class="skill-tab-btn active" data-category="all">All Skills</button>
+                    <button class="skill-tab-btn" data-category="frontend">Frontend & Design</button>
+                    <button class="skill-tab-btn" data-category="languages">Languages & Core</button>
+                    <button class="skill-tab-btn" data-category="backend">Databases & Tools</button>
+                </div>
+
+                <!-- Skill Cards Grid -->
+                <div class="skills-grid" id="skillsGrid">
+                    <!-- HTML5 -->
+                    <div class="skill-card glass-card reveal-up" data-category="frontend">
+                        <div class="skill-icon-wrap" style="--icon-glow: #e34f26;">
+                            <i class="fa-brands fa-html5" style="color: #e34f26;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">HTML5</span>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 95%;"></div>
+                            </div>
+                            <span class="skill-desc">Semantic Layouts, Canvas API & Accessibility</span>
+                        </div>
+                    </div>
+
+                    <!-- CSS3 -->
+                    <div class="skill-card glass-card reveal-up" data-category="frontend">
+                        <div class="skill-icon-wrap" style="--icon-glow: #264de4;">
+                            <i class="fa-brands fa-css3-alt" style="color: #264de4;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">CSS3 & Styling</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 90%;"></div>
+                            </div>
+                            <span class="skill-desc">Flexbox, Grid, Animations, Responsive UI</span>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div class="skill-card glass-card reveal-up" data-category="frontend languages">
+                        <div class="skill-icon-wrap" style="--icon-glow: #f7df1e;">
+                            <i class="fa-brands fa-js" style="color: #f7df1e;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">JavaScript (ES6+)</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 85%;"></div>
+                            </div>
+                            <span class="skill-desc">DOM Manipulation, Async/Await, Events & APIs</span>
+                        </div>
+                    </div>
+
+                    <!-- C++ -->
+                    <div class="skill-card glass-card reveal-up" data-category="languages">
+                        <div class="skill-icon-wrap" style="--icon-glow: #00599c;">
+                            <i class="fa-solid fa-c" style="color: #00599c;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">C++ Programming</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 88%;"></div>
+                            </div>
+                            <span class="skill-desc">OOP, Data Structures, Memory Management</span>
+                        </div>
+                    </div>
+
+                    <!-- Python -->
+                    <div class="skill-card glass-card reveal-up" data-category="languages">
+                        <div class="skill-icon-wrap" style="--icon-glow: #3776ab;">
+                            <i class="fa-brands fa-python" style="color: #3776ab;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 80%;"></div>
+                            </div>
+                            <span class="skill-desc">Scripting, Logic Automation & Fundamentals</span>
+                        </div>
+                    </div>
+
+                    <!-- SQL -->
+                    <div class="skill-card glass-card reveal-up" data-category="backend">
+                        <div class="skill-icon-wrap" style="--icon-glow: #00758f;">
+                            <i class="fa-solid fa-database" style="color: #00758f;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">SQL / Relational DB</span>
+                                <span class="skill-percent">82%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 82%;"></div>
+                            </div>
+                            <span class="skill-desc">Complex Joins, Schema Design & Indexing</span>
+                        </div>
+                    </div>
+
+                    <!-- MongoDB -->
+                    <div class="skill-card glass-card reveal-up" data-category="backend">
+                        <div class="skill-icon-wrap" style="--icon-glow: #47a248;">
+                            <i class="fa-solid fa-leaf" style="color: #47a248;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">MongoDB (NoSQL)</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 75%;"></div>
+                            </div>
+                            <span class="skill-desc">BSON Document Stores & Aggregation</span>
+                        </div>
+                    </div>
+
+                    <!-- Full-Stack Development -->
+                    <div class="skill-card glass-card reveal-up" data-category="frontend backend">
+                        <div class="skill-icon-wrap" style="--icon-glow: #00bcd4;">
+                            <i class="fa-solid fa-layer-group" style="color: #00bcd4;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">Full-Stack Integration</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 80%;"></div>
+                            </div>
+                            <span class="skill-desc">REST APIs, Client-Server Sync, Web Architecture</span>
+                        </div>
+                    </div>
+
+                    <!-- Git & GitHub -->
+                    <div class="skill-card glass-card reveal-up" data-category="backend">
+                        <div class="skill-icon-wrap" style="--icon-glow: #f05032;">
+                            <i class="fa-brands fa-git-alt" style="color: #f05032;"></i>
+                        </div>
+                        <div class="skill-info">
+                            <div class="skill-header">
+                                <span class="skill-name">Git & GitHub</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--skill-width: 85%;"></div>
+                            </div>
+                            <span class="skill-desc">Version Control, Branching, Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Badges Marquee / Floating Tags -->
+                <div class="tech-marquee-wrapper reveal-fade">
+                    <p class="marquee-title">CORE CONCEPTS & PRACTICES</p>
+                    <div class="tags-cloud">
+                        <span class="tech-pill"><i class="fa-solid fa-cubes"></i> Data Structures</span>
+                        <span class="tech-pill"><i class="fa-solid fa-code"></i> Algorithm Design</span>
+                        <span class="tech-pill"><i class="fa-solid fa-mobile-screen"></i> Responsive Web</span>
+                        <span class="tech-pill"><i class="fa-solid fa-shield-halved"></i> Clean Code</span>
+                        <span class="tech-pill"><i class="fa-solid fa-network-wired"></i> RESTful Architecture</span>
+                        <span class="tech-pill"><i class="fa-solid fa-terminal"></i> Command Line (Bash/PS)</span>
+                        <span class="tech-pill"><i class="fa-solid fa-vial"></i> Debugging & Testing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <div class="section-container">
+                <div class="section-header reveal-fade">
+                    <span class="section-eyebrow">Featured Work</span>
+                    <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+                    <div class="section-line"></div>
+                    <p class="section-subtitle">Explore a selection of applications and systems developed with focus on clean architecture, modern animations, and practical utility.</p>
+                </div>
+
+                <!-- Project Filters -->
+                <div class="project-filters reveal-fade">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="web">Web Applications</button>
+                    <button class="filter-btn" data-filter="software">Systems & C++</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid" id="projectsGrid">
+
+                    <!-- Project 1: Weather Website -->
+                    <div class="project-card glass-card reveal-up" data-category="web" data-project-id="weather">
+                        <div class="project-banner project-banner-weather">
+                            <div class="project-badge">Featured</div>
+                            <div class="banner-icon">
+                                <i class="fa-solid fa-cloud-sun-rain"></i>
+                            </div>
+                            <div class="banner-overlay">
+                                <button class="quick-view-btn" data-modal="weatherModal">
+                                    <i class="fa-solid fa-eye"></i> Quick View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="p-tag">HTML5</span>
+                                <span class="p-tag">CSS3</span>
+                                <span class="p-tag">JavaScript</span>
+                                <span class="p-tag">Weather API</span>
+                            </div>
+
+                            <h3 class="project-title">Dynamic Weather Dashboard</h3>
+                            <p class="project-desc">
+                                A dynamic responsive weather application providing live meteorological conditions, multi-day forecasting, dynamic atmospheric UI backgrounds, and temperature conversion.
+                            </p>
+
+                            <div class="project-highlights">
+                                <span><i class="fa-solid fa-check"></i> Real-time API integration</span>
+                                <span><i class="fa-solid fa-check"></i> Dynamic animated conditions</span>
+                            </div>
+
+                            <div class="project-footer">
+                                <button class="btn-card-link open-modal-trigger" data-modal="weatherModal">
+                                    <span>Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-icon-link" title="Source Code">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Mess Management System -->
+                    <div class="project-card glass-card reveal-up" data-category="software" data-project-id="mess" style="animation-delay: 0.15s">
+                        <div class="project-banner project-banner-mess">
+                            <div class="project-badge system-badge">System App</div>
+                            <div class="banner-icon">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <div class="banner-overlay">
+                                <button class="quick-view-btn" data-modal="messModal">
+                                    <i class="fa-solid fa-eye"></i> Quick View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="p-tag">C++</span>
+                                <span class="p-tag">Data Structures</span>
+                                <span class="p-tag">File Handling</span>
+                                <span class="p-tag">OOP</span>
+                            </div>
+
+                            <h3 class="project-title">Mess Management System</h3>
+                            <p class="project-desc">
+                                A software system designed in C++ utilizing object-oriented principles, persistent file storage, student meal attendance tracking, ledger billing, and monthly consumption audits.
+                            </p>
+
+                            <div class="project-highlights">
+                                <span><i class="fa-solid fa-check"></i> Persistent file-based records</span>
+                                <span><i class="fa-solid fa-check"></i> Automated billing & reporting</span>
+                            </div>
+
+                            <div class="project-footer">
+                                <button class="btn-card-link open-modal-trigger" data-modal="messModal">
+                                    <span>Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-icon-link" title="Source Code">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Event Management System -->
+                    <div class="project-card glass-card reveal-up" data-category="web" data-project-id="event" style="animation-delay: 0.3s">
+                        <div class="project-banner project-banner-event">
+                            <div class="project-badge">Full Interactive</div>
+                            <div class="banner-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div class="banner-overlay">
+                                <button class="quick-view-btn" data-modal="eventModal">
+                                    <i class="fa-solid fa-eye"></i> Quick View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="p-tag">JavaScript</span>
+                                <span class="p-tag">HTML5 / CSS3</span>
+                                <span class="p-tag">LocalStorage</span>
+                                <span class="p-tag">UI/UX</span>
+                            </div>
+
+                            <h3 class="project-title">Event Management Portal</h3>
+                            <p class="project-desc">
+                                An interactive web portal for scheduling, cataloging, and managing college and technical events with registration tracking, category filtering, live countdowns, and attendee dashboards.
+                            </p>
+
+                            <div class="project-highlights">
+                                <span><i class="fa-solid fa-check"></i> Interactive event catalog & filters</span>
+                                <span><i class="fa-solid fa-check"></i> RSVP & registration workflows</span>
+                            </div>
+
+                            <div class="project-footer">
+                                <button class="btn-card-link open-modal-trigger" data-modal="eventModal">
+                                    <span>Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-icon-link" title="Source Code">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Interactive DevPortfolio 2.0 -->
+                    <div class="project-card glass-card reveal-up" data-category="web" data-project-id="portfolio" style="animation-delay: 0.45s">
+                        <div class="project-banner project-banner-portfolio">
+                            <div class="project-badge">Live System</div>
+                            <div class="banner-icon">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div class="banner-overlay">
+                                <button class="quick-view-btn" data-modal="portfolioModal">
+                                    <i class="fa-solid fa-eye"></i> Quick View
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="p-tag">Modern CSS3</span>
+                                <span class="p-tag">HTML5 Canvas</span>
+                                <span class="p-tag">Vanilla JS</span>
+                                <span class="p-tag">Animations</span>
+                            </div>
+
+                            <h3 class="project-title">Animated Cyber Portfolio</h3>
+                            <p class="project-desc">
+                                A high-performance, responsive personal portfolio featuring dynamic HTML5 canvas particles, 3D card tilt, cursor spotlight, dark/light theme persistence, and smooth scroll transitions.
+                            </p>
+
+                            <div class="project-highlights">
+                                <span><i class="fa-solid fa-check"></i> 60FPS Hardware accelerated</span>
+                                <span><i class="fa-solid fa-check"></i> Custom design system</span>
+                            </div>
+
+                            <div class="project-footer">
+                                <button class="btn-card-link open-modal-trigger" data-modal="portfolioModal">
+                                    <span>Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-icon-link" title="Source Code">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey & Education Timeline Section -->
+        <section id="timeline" class="timeline-section">
+            <div class="section-container">
+                <div class="section-header reveal-fade">
+                    <span class="section-eyebrow">Academic & Coding Roadmap</span>
+                    <h2 class="section-title">My <span class="gradient-text">Journey</span></h2>
+                    <div class="section-line"></div>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item reveal-left">
+                        <div class="timeline-dot"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-date">2024 - Present (Current)</span>
+                            <h3 class="timeline-title">B.Tech in Computer Science Engineering (5th Sem)</h3>
+                            <p class="timeline-institution">Engineering Degree Program</p>
+                            <p class="timeline-desc">
+                                Deepening expertise in Advanced Data Structures, Operating Systems, Database Management Systems (DBMS), and modern Front-End Web Architectures. Building production-grade practical projects.
+                            </p>
+                            <div class="timeline-tags">
+                                <span>Front-End Dev</span>
+                                <span>Algorithms</span>
+                                <span>Full-Stack</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item reveal-right">
+                        <div class="timeline-dot"><i class="fa-solid fa-code"></i></div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-date">2023 - 2024</span>
+                            <h3 class="timeline-title">Software & Web Fundamentals</h3>
+                            <p class="timeline-institution">Academic Milestones</p>
+                            <p class="timeline-desc">
+                                Mastered Object-Oriented Programming with C++, built system software projects like the Mess Management System, and developed core competencies in JavaScript and modern web standards.
+                            </p>
+                            <div class="timeline-tags">
+                                <span>C++</span>
+                                <span>OOP</span>
+                                <span>JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item reveal-left">
+                        <div class="timeline-dot"><i class="fa-solid fa-seedling"></i></div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-date">Beginning the Path</span>
+                            <h3 class="timeline-title">Introduction to Computer Science</h3>
+                            <p class="timeline-institution">Foundational Learning</p>
+                            <p class="timeline-desc">
+                                Sparked passion for programming, algorithmic thinking, problem-solving methodologies, and writing computational logic.
+                            </p>
+                            <div class="timeline-tags">
+                                <span>Logic</span>
+                                <span>Programming</span>
+                                <span>Problem Solving</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <div class="section-header reveal-fade">
+                    <span class="section-eyebrow">Let's Connect</span>
+                    <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+                    <div class="section-line"></div>
+                    <p class="section-subtitle">Whether you have an internship opportunity, project collaboration, or just want to discuss technology, I'd love to hear from you!</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Info Cards -->
+                    <div class="contact-info-col reveal-left">
+                        <div class="contact-card glass-card">
+                            <div class="contact-card-icon">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div class="contact-card-text">
+                                <h4>Email Address</h4>
+                                <a href="mailto:sarvesh.work18@gmail.com" class="contact-link">sarvesh.work18@gmail.com</a>
+                                <p class="contact-sub">Always open for inquiries & collaborations</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card glass-card">
+                            <div class="contact-card-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="contact-card-text">
+                                <h4>Location</h4>
+                                <span class="contact-static">India</span>
+                                <p class="contact-sub">Available for Remote & Onsite roles</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card glass-card">
+                            <div class="contact-card-icon">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div class="contact-card-text">
+                                <h4>Response Time</h4>
+                                <span class="contact-static">&lt; 24 Hours</span>
+                                <p class="contact-sub">Guaranteed fast communication</p>
+                            </div>
+                        </div>
+
+                        <!-- Instant Action Box -->
+                        <div class="say-hello-box glass-card">
+                            <div class="say-hello-header">
+                                <i class="fa-solid fa-bolt text-accent"></i>
+                                <span>Quick Action</span>
+                            </div>
+                            <p>Prefer quick one-click outreach?</p>
+                            <button id="quickHelloBtn" class="btn btn-primary btn-block">
+                                <i class="fa-solid fa-hand-peace"></i> Say Instant Hello
+                            </button>
+                            <div id="quickHelloResponse" class="quick-hello-response"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form -->
+                    <div class="contact-form-col reveal-right">
+                        <form id="contactForm" class="contact-form glass-card" novalidate>
+                            <h3 class="form-title">Send Me a Message</h3>
+                            <p class="form-sub">Fill out the form below and I'll get back to you promptly.</p>
+
+                            <div class="form-group">
+                                <label for="nameInput">Your Name <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-user input-icon"></i>
+                                    <input type="text" id="nameInput" name="name" placeholder="e.g. John Doe" required autocomplete="name">
+                                </div>
+                                <span class="error-msg" id="nameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailInput">Your Email <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-envelope input-icon"></i>
+                                    <input type="email" id="emailInput" name="email" placeholder="e.g. john@example.com" required autocomplete="email">
+                                </div>
+                                <span class="error-msg" id="emailError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subjectInput">Subject <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-tag input-icon"></i>
+                                    <input type="text" id="subjectInput" name="subject" placeholder="e.g. Internship Opportunity / Project" required>
+                                </div>
+                                <span class="error-msg" id="subjectError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="messageInput">Your Message <span class="required">*</span></label>
+                                <div class="input-wrapper textarea-wrapper">
+                                    <i class="fa-regular fa-comment-dots input-icon textarea-icon"></i>
+                                    <textarea id="messageInput" name="message" rows="5" placeholder="Write your message or project requirements here..." required></textarea>
+                                </div>
+                                <span class="error-msg" id="messageError"></span>
+                            </div>
+
+                            <button type="submit" id="submitFormBtn" class="btn btn-primary btn-submit">
+                                <span class="btn-text">Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <span class="logo-bracket">&lt;</span>
+                        <span class="logo-text">Sarvesh</span>
+                        <span class="logo-accent">.dev</span>
+                        <span class="logo-bracket">/&gt;</span>
+                    </a>
+                    <p class="footer-tagline">Building dynamic, responsive, and robust digital solutions.</p>
+                </div>
+
+                <div class="footer-nav">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#timeline">Journey</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-socials">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:sarvesh.work18@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sarvesh Nirhali. All rights reserved.</p>
+                <p class="footer-crafted">Crafted with <i class="fa-solid fa-heart heart-beat"></i> &amp; Pure Modern Web Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Floating Button with Circular Progress -->
+    <button id="backToTopBtn" class="back-to-top" aria-label="Scroll back to top" title="Back to Top">
+        <svg class="progress-ring" width="48" height="48">
+            <circle class="progress-ring__circle" stroke="currentColor" stroke-width="3" fill="transparent" r="20" cx="24" cy="24"/>
+        </svg>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Project Modals Container -->
+    <div id="projectModalOverlay" class="modal-overlay">
+        <!-- Weather Project Modal -->
+        <div id="weatherModal" class="project-modal glass-card">
+            <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-badge">Web Application</div>
+                <h3 class="modal-title">Dynamic Weather Dashboard</h3>
+                <div class="project-tags">
+                    <span class="p-tag">HTML5</span>
+                    <span class="p-tag">CSS3</span>
+                    <span class="p-tag">JavaScript</span>
+                    <span class="p-tag">Weather API</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h4>Project Overview</h4>
+                <p>An interactive weather application built to provide real-time meteorological reports across global cities. It fetches live data from open meteorological APIs and dynamically updates the interface's theme and animations depending on weather conditions (sunny, rainy, thunderous, snowy, or cloudy).</p>
+                
+                <h4>Key Features</h4>
+                <ul class="modal-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Instant city weather search with auto-complete logic</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Dynamic atmospheric particle effects matching current conditions</li>
+                    <li><i class="fa-solid fa-circle-check"></i> 5-day predictive forecasts, wind speed, humidity, and UV index metrics</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Celsius and Fahrenheit temperature unit toggle</li>
+                </ul>
+
+                <div class="modal-actions">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-brands fa-github"></i> View GitHub Repo</a>
+                    <button class="btn btn-glass modal-close-action">Close Window</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mess Management Project Modal -->
+        <div id="messModal" class="project-modal glass-card">
+            <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-badge system-badge">Software System</div>
+                <h3 class="modal-title">Campus Mess Management System</h3>
+                <div class="project-tags">
+                    <span class="p-tag">C++</span>
+                    <span class="p-tag">File Handling</span>
+                    <span class="p-tag">Data Structures</span>
+                    <span class="p-tag">OOP</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h4>Project Overview</h4>
+                <p>A robust software solution developed in C++ addressing student mess administration, billing disputes, daily attendance logging, and meal inventory in college hostels. Built using modular Object-Oriented principles and persistent binary/text file handling.</p>
+                
+                <h4>Key Features</h4>
+                <ul class="modal-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Student meal record management and subscription tracking</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Automated rebate and leave calculation for absent periods</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Monthly billing statement generator with formatted text reports</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Admin authentication and data integrity safeguards</li>
+                </ul>
+
+                <div class="modal-actions">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-brands fa-github"></i> View GitHub Repo</a>
+                    <button class="btn btn-glass modal-close-action">Close Window</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Management Project Modal -->
+        <div id="eventModal" class="project-modal glass-card">
+            <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-badge">Web Application</div>
+                <h3 class="modal-title">Event Management Portal</h3>
+                <div class="project-tags">
+                    <span class="p-tag">JavaScript</span>
+                    <span class="p-tag">HTML5 / CSS3</span>
+                    <span class="p-tag">LocalStorage</span>
+                    <span class="p-tag">UI/UX</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h4>Project Overview</h4>
+                <p>A comprehensive web-based platform tailored for university fests, academic seminars, and coding hackathons. Users can browse events, view countdowns to registration deadlines, register with seat caps, and receive instant confirmation badges.</p>
+                
+                <h4>Key Features</h4>
+                <ul class="modal-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Real-time event countdown clocks and status badges</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Category filtering (Tech, Cultural, Sports, Workshops)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Client-side data storage for registrations and bookmarking</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Responsive event cards with modal deep-dives and venue maps</li>
+                </ul>
+
+                <div class="modal-actions">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-brands fa-github"></i> View GitHub Repo</a>
+                    <button class="btn btn-glass modal-close-action">Close Window</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cyber Portfolio Project Modal -->
+        <div id="portfolioModal" class="project-modal glass-card">
+            <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-badge">Portfolio 2.0</div>
+                <h3 class="modal-title">Animated Cyber Developer Portfolio</h3>
+                <div class="project-tags">
+                    <span class="p-tag">Modern CSS3</span>
+                    <span class="p-tag">Canvas API</span>
+                    <span class="p-tag">JavaScript</span>
+                    <span class="p-tag">Responsive</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h4>Project Overview</h4>
+                <p>This very portfolio website! Engineered from scratch with high aesthetic benchmarks, 60 FPS canvas particle physics, smooth scroll transitions, custom spotlight follower, dark/light theme switching, and responsive design systems.</p>
+                
+                <h4>Key Features</h4>
+                <ul class="modal-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Lightweight vanilla implementation without bulky dependencies</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Interactive mouse spotlight and 3D perspective tilt</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Dynamic typed typography & counter animations</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Persistent dark/light mode preference via localStorage</li>
+                </ul>
+
+                <div class="modal-actions">
+                    <a href="#home" class="btn btn-primary modal-close-action"><i class="fa-solid fa-arrow-up"></i> Explore Website</a>
+                    <button class="btn btn-glass modal-close-action">Close Window</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1343 @@
+<!-- Reading Scroll Progress Bar -->
+<div class="scroll-progress-bar no-print" [style.width.%]="scrollProgress()"></div>
+
+<!-- Mouse Interactive Spotlight Glow -->
+<div
+  class="cursor-spotlight no-print"
+  [style.left.px]="spotlightPos().x"
+  [style.top.px]="spotlightPos().y"
+></div>
+
+<!-- Interactive Canvas Particle Constellation -->
+<canvas #particleCanvas id="particleCanvas" class="particle-canvas no-print"></canvas>
+
+<!-- Top Navigation Bar -->
+<header class="navbar no-print" [class.scrolled]="isScrolled()">
+  <div class="nav-container">
+    <a (click)="scrollToSection('home', $event)" href="#home" class="logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">{{ profile.brandHandle }}</span>
+      <span class="logo-accent">.dev</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="nav-links" [class.open]="isMobileMenuOpen()">
+      <a
+        (click)="scrollToSection('home', $event)"
+        href="#home"
+        class="nav-link"
+        [class.active]="activeSection() === 'home'"
+      >
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+      <a
+        (click)="scrollToSection('terminal', $event)"
+        href="#terminal"
+        class="nav-link"
+        [class.active]="activeSection() === 'terminal'"
+      >
+        <i class="fa-solid fa-terminal"></i> CLI
+      </a>
+      <a
+        (click)="scrollToSection('experience', $event)"
+        href="#experience"
+        class="nav-link"
+        [class.active]="activeSection() === 'experience'"
+      >
+        <i class="fa-solid fa-briefcase"></i> Experience
+      </a>
+      <a
+        (click)="scrollToSection('projects', $event)"
+        href="#projects"
+        class="nav-link"
+        [class.active]="activeSection() === 'projects'"
+      >
+        <i class="fa-solid fa-diagram-project"></i> Projects
+      </a>
+      <a
+        (click)="scrollToSection('github', $event)"
+        href="#github"
+        class="nav-link"
+        [class.active]="activeSection() === 'github'"
+      >
+        <i class="fa-brands fa-github"></i> GitHub
+      </a>
+      <a
+        (click)="scrollToSection('skills', $event)"
+        href="#skills"
+        class="nav-link"
+        [class.active]="activeSection() === 'skills'"
+      >
+        <i class="fa-solid fa-laptop-code"></i> Skills
+      </a>
+      <a
+        (click)="scrollToSection('certifications', $event)"
+        href="#certifications"
+        class="nav-link"
+        [class.active]="activeSection() === 'certifications'"
+      >
+        <i class="fa-solid fa-award"></i> Honors
+      </a>
+      <a
+        (click)="scrollToSection('contact', $event)"
+        href="#contact"
+        class="nav-link"
+        [class.active]="activeSection() === 'contact'"
+      >
+        <i class="fa-solid fa-envelope"></i> Contact
+      </a>
+    </nav>
+
+    <!-- Header Action Controls -->
+    <div class="header-actions">
+      <!-- Accent Palette Picker -->
+      <div class="accent-palette-picker" title="Choose Accent Palette">
+        <button
+          class="accent-dot cyan"
+          [class.active]="currentAccent() === 'cyan'"
+          (click)="setAccentColor('cyan')"
+          aria-label="Cyan theme"
+        ></button>
+        <button
+          class="accent-dot violet"
+          [class.active]="currentAccent() === 'violet'"
+          (click)="setAccentColor('violet')"
+          aria-label="Violet theme"
+        ></button>
+        <button
+          class="accent-dot emerald"
+          [class.active]="currentAccent() === 'emerald'"
+          (click)="setAccentColor('emerald')"
+          aria-label="Emerald theme"
+        ></button>
+        <button
+          class="accent-dot amber"
+          [class.active]="currentAccent() === 'amber'"
+          (click)="setAccentColor('amber')"
+          aria-label="Amber theme"
+        ></button>
+      </div>
+
+      <!-- Dark / Light Theme Toggle Button -->
+      <button
+        (click)="toggleTheme()"
+        class="theme-toggle"
+        [attr.aria-label]="currentTheme() === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'"
+        title="Toggle Light / Dark Mode"
+      >
+        <i class="fa-solid fa-moon moon-icon" *ngIf="currentTheme() === 'dark'"></i>
+        <i class="fa-solid fa-sun sun-icon" *ngIf="currentTheme() === 'light'"></i>
+      </button>
+
+      <!-- Interactive ATS Resume / PDF Button -->
+      <button (click)="openResumeModal()" class="btn btn-outline nav-cta" title="View & Save PDF CV">
+        <i class="fa-solid fa-file-pdf"></i>
+        <span>CV / PDF</span>
+      </button>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        (click)="toggleMobileMenu()"
+        class="mobile-menu-btn"
+        [class.open]="isMobileMenuOpen()"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="no-print">
+  <!-- Hero Section -->
+  <section #heroSectionRef id="home" class="hero-section">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="status-dot"></span> {{ profile.availability }}
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">{{ profile.fullName }}</span>
+        </h1>
+
+        <div class="hero-subtitle">
+          <span class="subtitle-label">I build as a</span>
+          <span class="typed-text">{{ typedText() }}</span>
+          <span class="typing-cursor">|</span>
+        </div>
+
+        <p class="hero-description">
+          {{ profile.summary }}
+        </p>
+
+        <div class="hero-buttons">
+          <a (click)="scrollToSection('projects', $event)" href="#projects" class="btn btn-primary">
+            <span>Explore Shipped Projects</span>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+          <button (click)="openResumeModal()" class="btn btn-glass">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>View / Save PDF CV</span>
+          </button>
+          <a (click)="scrollToSection('contact', $event)" href="#contact" class="btn btn-outline">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Contact Me</span>
+          </a>
+          <button (click)="copyEmail()" class="btn btn-icon" title="Copy Email Address" aria-label="Copy Email">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+
+        <!-- Social Quick Connections -->
+        <div class="hero-socials">
+          <span class="social-label">Connect:</span>
+          <div class="social-icons">
+            <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub (@Sarvesh1125)">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a [href]="'mailto:' + profile.email" class="social-link" [title]="profile.email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a (click)="scrollToSection('terminal', $event)" href="#terminal" class="social-link" title="Developer Terminal">
+              <i class="fa-solid fa-terminal"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Floating Interactive Code Card -->
+      <div class="hero-visual">
+        <div class="code-card glass-card">
+          <div class="code-card-header">
+            <div class="window-controls">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="card-filename">sarvesh.config.ts</span>
+            <span class="badge-mini">Production Ready</span>
+          </div>
+          <div class="code-card-body">
+            <pre><code><span class="code-keyword">export const</span> <span class="code-var">engineer</span> = &#123;
+  <span class="code-prop">name</span>: <span class="code-string">"Sarvesh Makarand Nirhali"</span>,
+  <span class="code-prop">location</span>: <span class="code-string">"Ahmednagar, India"</span>,
+  <span class="code-prop">internship</span>: <span class="code-string">"Ethara AI — LLM Post Training"</span>,
+  <span class="code-prop">education</span>: <span class="code-string">"Sanjivani Univ. (B.Tech CSE)"</span>,
+  <span class="code-prop">coreStack</span>: [
+    <span class="code-string">"React / Next.js / TypeScript"</span>,
+    <span class="code-string">"Node.js / FastAPI / PostgreSQL"</span>,
+    <span class="code-string">"Gemini AI / LightGBM / AWS"</span>
+  ],
+  <span class="code-prop">flagships</span>: [<span class="code-string">"GeneGuard"</span>, <span class="code-string">"SupplyGuard"</span>, <span class="code-string">"EdTech MVP"</span>]
+&#125;;</code></pre>
+          </div>
+          <div class="floating-pill pill-1">
+            <i class="fa-brands fa-react"></i> React &amp; Next.js
+          </div>
+          <div class="floating-pill pill-2">
+            <i class="fa-solid fa-brain"></i> Gemini &amp; LLM Eval
+          </div>
+          <div class="floating-pill pill-3">
+            <i class="fa-solid fa-database"></i> PostgreSQL &amp; Neon
+          </div>
+          <div class="floating-pill pill-4">
+            <i class="fa-brands fa-aws"></i> AWS EC2 / S3
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Prompt -->
+    <a (click)="scrollToSection('experience', $event)" href="#experience" class="scroll-down-indicator" aria-label="Scroll Down">
+      <span class="mouse-icon">
+        <span class="mouse-wheel"></span>
+      </span>
+      <span class="scroll-text">Scroll Down</span>
+    </a>
+  </section>
+
+  <!-- Animated Number Counters Section -->
+  <section #statsSectionRef class="stats-section">
+    <div class="stats-container">
+      <div
+        *ngFor="let stat of stats; let i = index"
+        class="stat-card glass-card"
+        [style.animation-delay]="stat.delay"
+      >
+        <div class="stat-icon"><i [class]="stat.icon"></i></div>
+        <div class="stat-number-wrap">
+          <span class="stat-number">{{ animatedStats()[i] }}</span>
+          <span class="stat-plus">{{ stat.plus }}</span>
+        </div>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive CLI Developer Terminal Section (Top Position) -->
+  <section id="terminal" class="terminal-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Shell</span>
+        <h2 class="section-title">Developer <span class="gradient-text">CLI Terminal</span></h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">Query experience, live GitHub repos, projects, or open the ATS PDF CV directly via commands (supports ArrowUp/Down history).</p>
+      </div>
+
+      <div class="terminal-window glass-card">
+        <div class="terminal-titlebar">
+          <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="terminal-title">sarvesh&#64;portfolio: ~ (zsh)</div>
+          <button (click)="terminalEntries.set([])" class="terminal-clear-btn" title="Clear Terminal">
+            <i class="fa-solid fa-eraser"></i> Clear
+          </button>
+        </div>
+
+        <div class="terminal-body">
+          <div *ngFor="let entry of terminalEntries()" class="terminal-log-entry">
+            <div class="terminal-cmd-line">
+              <span class="prompt-user">sarvesh&#64;portfolio</span>:<span class="prompt-dir">~</span>$
+              <span class="prompt-cmd">{{ entry.command }}</span>
+            </div>
+            <div class="terminal-cmd-output" [class.output-error]="entry.isError">
+              <div *ngFor="let line of entry.output">
+                {{ line }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Input Form -->
+          <form (submit)="executeTerminalCommand(); $event.preventDefault()" class="terminal-prompt-form">
+            <span class="prompt-user">sarvesh&#64;portfolio</span>:<span class="prompt-dir">~</span>$
+            <input
+              type="text"
+              name="terminalInput"
+              [(ngModel)]="terminalInput"
+              (keydown)="onTerminalKeyDown($event)"
+              placeholder="type 'help', 'experience', 'projects', 'github', 'cv', 'sudo hire'..."
+              autocomplete="off"
+              spellcheck="false"
+              class="terminal-input"
+            />
+            <button type="submit" class="terminal-submit-btn" aria-label="Run command">
+              <i class="fa-solid fa-arrow-turn-down"></i>
+            </button>
+          </form>
+
+          <!-- Quick Suggestion Pills -->
+          <div class="terminal-quick-pills">
+            <span class="quick-pill-label">Quick Run:</span>
+            <button (click)="terminalInput = 'help'; executeTerminalCommand()" class="term-pill">help</button>
+            <button (click)="terminalInput = 'experience'; executeTerminalCommand()" class="term-pill">experience</button>
+            <button (click)="terminalInput = 'projects'; executeTerminalCommand()" class="term-pill">projects</button>
+            <button (click)="terminalInput = 'github'; executeTerminalCommand()" class="term-pill">github</button>
+            <button (click)="terminalInput = 'cv'; executeTerminalCommand()" class="term-pill">cv</button>
+            <button (click)="terminalInput = 'sudo hire'; executeTerminalCommand()" class="term-pill highlight-pill">sudo hire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Experience Section -->
+  <section id="experience" class="experience-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Industry Experience</span>
+        <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">Hands-on AI &amp; full-stack engineering grounded in production post-training and end-to-end delivery.</p>
+      </div>
+
+      <div class="experience-grid">
+        <div *ngFor="let exp of experiences" class="experience-card glass-card">
+          <div class="exp-header">
+            <div class="exp-company-wrap">
+              <div class="exp-icon-badge">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <h3 class="exp-role">{{ exp.role }}</h3>
+                <p class="exp-company">{{ exp.company }} &bull; <span class="exp-type">{{ exp.type }}</span></p>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-period"><i class="fa-regular fa-calendar"></i> {{ exp.period }}</span>
+              <span class="exp-location"><i class="fa-solid fa-location-dot"></i> {{ exp.location }}</span>
+            </div>
+          </div>
+
+          <p class="exp-summary">{{ exp.summary }}</p>
+
+          <ul class="exp-highlights">
+            <li *ngFor="let point of exp.highlights">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>{{ point }}</span>
+            </li>
+          </ul>
+
+          <div class="exp-stack">
+            <span *ngFor="let tech of exp.stack" class="p-tag">{{ tech }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Production &amp; MVP Systems</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">
+          End-to-end platforms combining React/Next.js, Node.js/FastAPI, PostgreSQL, AWS, and AI/LLM workflows. Launch interactive simulators directly inside each project card.
+        </p>
+      </div>
+
+      <!-- Project Filters & Search Toolbar -->
+      <div class="projects-toolbar">
+        <div class="project-filters">
+          <button
+            class="filter-btn"
+            [class.active]="selectedProjectCategory() === 'all'"
+            (click)="selectedProjectCategory.set('all')"
+          >
+            All Projects ({{ projects.length }})
+          </button>
+          <button
+            class="filter-btn"
+            [class.active]="selectedProjectCategory() === 'ai-fullstack'"
+            (click)="selectedProjectCategory.set('ai-fullstack')"
+          >
+            AI &amp; Full-Stack
+          </button>
+          <button
+            class="filter-btn"
+            [class.active]="selectedProjectCategory() === 'cloud-web'"
+            (click)="selectedProjectCategory.set('cloud-web')"
+          >
+            Cloud &amp; Next.js
+          </button>
+          <button
+            class="filter-btn"
+            [class.active]="selectedProjectCategory() === 'platform'"
+            (click)="selectedProjectCategory.set('platform')"
+          >
+            Interactive Platform
+          </button>
+        </div>
+
+        <div class="project-search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            [ngModel]="projectSearchQuery()"
+            (ngModelChange)="projectSearchQuery.set($event)"
+            placeholder="Search projects (e.g. LightGBM, Gemini, AWS)..."
+            class="search-input"
+          />
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+        <div
+          *ngFor="let project of filteredProjects()"
+          class="project-card glass-card"
+        >
+          <!-- Project Banner -->
+          <div class="project-banner" [ngClass]="project.bannerClass">
+            <div class="project-badge" [ngClass]="project.badgeClass || ''">{{ project.badge }}</div>
+            <div class="banner-icon">
+              <i [class]="project.bannerIcon"></i>
+            </div>
+            <div class="banner-overlay">
+              <button
+                (click)="openProjectModal(project, project.demoType ? 'demo' : 'overview')"
+                class="quick-view-btn"
+              >
+                <i class="fa-solid" [ngClass]="project.demoType ? 'fa-play' : 'fa-eye'"></i>
+                {{ project.demoType ? 'Try Interactive Simulator' : 'Deep Dive' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Project Body Content -->
+          <div class="project-content">
+            <div class="project-tags">
+              <span *ngFor="let tag of project.tags | slice:0:6" class="p-tag">{{ tag }}</span>
+            </div>
+
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-desc">{{ project.description }}</p>
+
+            <div class="project-highlights">
+              <span *ngFor="let h of project.highlights | slice:0:2">
+                <i class="fa-solid fa-check"></i> {{ h }}
+              </span>
+            </div>
+
+            <div class="project-footer">
+              <div class="project-footer-btns">
+                <button (click)="openProjectModal(project, 'overview')" class="btn-card-link">
+                  <span>Architecture</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <button
+                  *ngIf="project.demoType"
+                  (click)="openProjectModal(project, 'demo')"
+                  class="btn-demo-pill"
+                >
+                  <i class="fa-solid fa-play"></i> Live Sim
+                </button>
+              </div>
+              <div class="project-links-group">
+                <button
+                  (click)="shareProjectLink(project)"
+                  class="btn-icon-link"
+                  title="Copy Shareable Project URL"
+                  aria-label="Share project link"
+                >
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+                <a
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-icon-link"
+                  title="View on GitHub"
+                >
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live GitHub Repositories Section -->
+  <section id="github" class="github-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Live API Integration</span>
+        <h2 class="section-title">Open Source &amp; <span class="gradient-text">GitHub</span></h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">
+          Synced live from GitHub REST API for <strong>&#64;{{ profile.githubUsername }}</strong> with client-side caching.
+        </p>
+      </div>
+
+      <!-- Profile Summary Bar -->
+      <div class="gh-summary-bar glass-card">
+        <div class="gh-profile-left">
+          <img
+            *ngIf="githubService.profile()?.avatar_url as avatar; else defaultGhIcon"
+            [src]="avatar"
+            [alt]="profile.fullName"
+            class="gh-avatar"
+          />
+          <ng-template #defaultGhIcon>
+            <div class="gh-avatar-fallback"><i class="fa-brands fa-github"></i></div>
+          </ng-template>
+          <div>
+            <h3>{{ githubService.profile()?.name || profile.fullName }}</h3>
+            <p class="gh-handle">
+              <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">
+                github.com/{{ profile.githubUsername }}
+              </a>
+              <span *ngIf="githubService.lastSyncedAt()"> &bull; Synced at {{ githubService.lastSyncedAt() }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="gh-metrics-right">
+          <div class="gh-stat-pill" *ngIf="githubService.profile() as ghProf">
+            <strong>{{ ghProf.public_repos }}</strong>
+            <span>Public Repos</span>
+          </div>
+          <div class="gh-stat-pill" *ngIf="githubService.profile() as ghProf">
+            <strong>{{ ghProf.followers }}</strong>
+            <span>Followers</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-glass btn-sm-sync"
+            [disabled]="githubService.isLoading()"
+            (click)="githubService.loadGitHubData(true)"
+          >
+            <i class="fa-solid fa-rotate" [class.fa-spin]="githubService.isLoading()"></i>
+            <span>{{ githubService.isLoading() ? 'Syncing...' : 'Refresh Live Feed' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="githubService.errorMessage() as errMsg" class="gh-notice">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>{{ errMsg }}</span>
+        <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">Open GitHub Profile &rarr;</a>
+      </div>
+
+      <!-- Loading Skeletons -->
+      <div *ngIf="githubService.isLoading() && githubService.repos().length === 0" class="gh-repos-grid">
+        <div *ngFor="let item of [1, 2, 3]" class="gh-repo-card glass-card skeleton-card">
+          <div class="skeleton-line w-60"></div>
+          <div class="skeleton-line w-90"></div>
+          <div class="skeleton-line w-40"></div>
+        </div>
+      </div>
+
+      <!-- Live Repositories Grid -->
+      <div *ngIf="githubService.repos().length > 0" class="gh-repos-grid">
+        <a
+          *ngFor="let repo of githubService.repos()"
+          [href]="repo.html_url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gh-repo-card glass-card"
+        >
+          <div class="gh-repo-top">
+            <span class="gh-repo-name">
+              <i class="fa-solid fa-book-bookmark"></i> {{ repo.name }}
+            </span>
+            <span class="gh-repo-stars">
+              <i class="fa-regular fa-star"></i> {{ repo.stargazers_count }}
+            </span>
+          </div>
+          <p class="gh-repo-desc">{{ repo.description || 'Repository source code and engineering implementation.' }}</p>
+          <div class="gh-repo-meta">
+            <span *ngIf="repo.language" class="gh-lang-pill">
+              <span class="lang-dot"></span> {{ repo.language }}
+            </span>
+            <span class="gh-updated">Updated {{ repo.updated_at | date:'mediumDate' }}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Toolkit Section -->
+  <section id="skills" class="skills-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Technical Competencies</span>
+        <h2 class="section-title">My <span class="gradient-text">Skills</span> &amp; Toolkit</h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">Full-stack engineering across modern React/Next.js/Angular frontends, Node.js/FastAPI backends, Gemini/LLM systems, PostgreSQL, and AWS cloud infrastructure.</p>
+      </div>
+
+      <!-- Category Filter Tabs & Live Search -->
+      <div class="skills-filter-toolbar">
+        <div class="skills-tabs">
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'all'"
+            (click)="selectedSkillCategory.set('all')"
+          >
+            All ({{ skills.length }})
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'frontend'"
+            (click)="selectedSkillCategory.set('frontend')"
+          >
+            Frontend
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'mobile'"
+            (click)="selectedSkillCategory.set('mobile')"
+          >
+            Mobile
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'backend'"
+            (click)="selectedSkillCategory.set('backend')"
+          >
+            Backend
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'ai'"
+            (click)="selectedSkillCategory.set('ai')"
+          >
+            AI &amp; LLM
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'databases'"
+            (click)="selectedSkillCategory.set('databases')"
+          >
+            Databases
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'cloud'"
+            (click)="selectedSkillCategory.set('cloud')"
+          >
+            Cloud &amp; AWS
+          </button>
+          <button
+            class="skill-tab-btn"
+            [class.active]="selectedSkillCategory() === 'tools'"
+            (click)="selectedSkillCategory.set('tools')"
+          >
+            UI/UX &amp; Tools
+          </button>
+        </div>
+
+        <!-- Live Skill Search -->
+        <div class="skill-search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            [ngModel]="skillSearchQuery()"
+            (ngModelChange)="skillSearchQuery.set($event)"
+            placeholder="Search skills (e.g. React, FastAPI, AWS)..."
+            class="search-input"
+          />
+        </div>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div class="skills-grid">
+        <div *ngFor="let skill of filteredSkills()" class="skill-card glass-card">
+          <div class="skill-icon-wrap" [style.--icon-glow]="skill.iconColor">
+            <i [class]="skill.iconClass" [style.color]="skill.iconColor"></i>
+          </div>
+          <div class="skill-info">
+            <div class="skill-header">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level-badge">{{ skill.level }}</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" [style.width.%]="skill.proficiency"></div>
+            </div>
+            <span class="skill-desc">{{ skill.description }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Practices Tags -->
+      <div class="tech-marquee-wrapper">
+        <p class="marquee-title">ADDITIONAL STACK &amp; WORKFLOW CAPABILITIES</p>
+        <div class="tags-cloud">
+          <span class="tech-pill"><i class="fa-solid fa-code"></i> Vibe Coding &amp; Rapid MVP Delivery</span>
+          <span class="tech-pill"><i class="fa-solid fa-shield-halved"></i> Cloud Security &amp; RBAC</span>
+          <span class="tech-pill"><i class="fa-solid fa-chart-line"></i> Google Analytics &amp; Search Console</span>
+          <span class="tech-pill"><i class="fa-solid fa-terminal"></i> Replit &amp; Deployment Pipelines</span>
+          <span class="tech-pill"><i class="fa-solid fa-universal-access"></i> Accessible Component Libraries</span>
+          <span class="tech-pill"><i class="fa-solid fa-diagram-project"></i> UX Collaboration via Figma &amp; Canva</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Engineering Profile</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-avatar-wrapper">
+            <div class="avatar-glow"></div>
+            <div class="avatar-card glass-card">
+              <div class="avatar-icon-large">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="avatar-badge">
+                <i class="fa-solid fa-circle-check"></i> Ethara AI Intern
+              </div>
+              <h3 class="avatar-name">{{ profile.fullName }}</h3>
+              <p class="avatar-sub">{{ profile.roleHeadline }}</p>
+              <div class="avatar-tags">
+                <span>React &amp; Next.js</span>
+                <span>Node &amp; FastAPI</span>
+                <span>Gemini &amp; LLMOps</span>
+                <span>AWS &amp; Neon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text-content">
+          <h3 class="about-heading">
+            Owning the complete lifecycle from <span class="text-accent">Figma &amp; Architecture</span> to production AI.
+          </h3>
+          <p class="about-desc">
+            {{ profile.summary }}
+          </p>
+          <p class="about-desc">
+            Currently pursuing my B.Tech. in Computer Science &amp; Engineering at Sanjivani University, Kopargaon (2024–2028) and recently served as an LLM Post Training Intern at Ethara AI, working on data preparation and model evaluation workflows.
+          </p>
+
+          <!-- Core Pillars Grid -->
+          <div class="about-pillars">
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <h4>End-to-End Product Delivery</h4>
+                <p>React, Next.js, TypeScript, Node.js, Express, and FastAPI shipped to real users.</p>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-brain"></i></div>
+              <div>
+                <h4>AI, LLM &amp; ML Engineering</h4>
+                <p>Gemini AI prompt pipelines, LightGBM + SHAP explainability, and LLM evaluation loops.</p>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-cloud"></i></div>
+              <div>
+                <h4>Cloud &amp; Serverless Data</h4>
+                <p>PostgreSQL (Neon Serverless), Drizzle ORM, MongoDB, and AWS EC2 / Lambda / S3.</p>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+              <div>
+                <h4>Cross-Platform &amp; UX</h4>
+                <p>Flutter (Android &amp; iOS), Tailwind CSS, accessible UI, and direct Figma UX collaboration.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Info Details -->
+          <div class="about-quick-info">
+            <div class="info-item">
+              <span class="info-label">Education:</span>
+              <span class="info-val">{{ profile.university }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email:</span>
+              <span class="info-val">{{ profile.email }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Location:</span>
+              <span class="info-val">{{ profile.location }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Availability:</span>
+              <span class="info-val highlight">Open for Internships &amp; Roles</span>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a (click)="scrollToSection('contact', $event)" href="#contact" class="btn btn-primary">
+              <i class="fa-solid fa-handshake"></i> Let's Collaborate
+            </a>
+            <button (click)="copyEmail()" class="btn btn-glass">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Email</span>
+            </button>
+            <button (click)="openResumeModal()" class="btn btn-outline">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Open ATS CV / PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Achievements Section -->
+  <section id="certifications" class="certifications-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Achievements &amp; Credentials</span>
+        <h2 class="section-title">Honors &amp; <span class="gradient-text">Certifications</span></h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">National hackathon shortlist, industry certifications, and academic technical credentials.</p>
+      </div>
+
+      <div class="certifications-grid">
+        <div *ngFor="let cert of certifications" class="cert-card glass-card">
+          <div class="cert-header">
+            <div class="cert-icon-wrap">
+              <i [class]="cert.icon"></i>
+            </div>
+            <span class="cert-date"><i class="fa-regular fa-calendar"></i> {{ cert.date }}</span>
+          </div>
+
+          <h3 class="cert-title">{{ cert.title }}</h3>
+          <p class="cert-issuer">{{ cert.issuer }}</p>
+
+          <div class="cert-skills">
+            <span *ngFor="let s of cert.skills" class="cert-skill-pill">{{ s }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey & Education Timeline Section -->
+  <section id="timeline" class="timeline-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Education &amp; Milestones</span>
+        <h2 class="section-title">My <span class="gradient-text">Journey</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div
+          *ngFor="let item of timeline"
+          class="timeline-item"
+          [ngClass]="'timeline-' + item.side"
+        >
+          <div class="timeline-dot"><i [class]="item.icon"></i></div>
+          <div class="timeline-content glass-card">
+            <div class="timeline-header-wrap">
+              <span class="timeline-date">{{ item.period }}</span>
+              <span *ngIf="item.badge" class="timeline-badge">{{ item.badge }}</span>
+            </div>
+            <h3 class="timeline-title">{{ item.title }}</h3>
+            <p class="timeline-institution">{{ item.institution }}</p>
+            <p class="timeline-desc">{{ item.description }}</p>
+            <div class="timeline-tags">
+              <span *ngFor="let tag of item.tags">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Email Delivery Section -->
+  <section id="contact" class="contact-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-eyebrow">Direct Email &amp; Outreach</span>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">
+          Have an internship, full-time opportunity, or full-stack / AI MVP idea? Send a message directly to my inbox.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information Column -->
+        <div class="contact-info-col">
+          <div class="contact-card glass-card">
+            <div class="contact-card-icon">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="contact-card-text">
+              <h4>Email Address</h4>
+              <a [href]="'mailto:' + profile.email" class="contact-link">{{ profile.email }}</a>
+              <p class="contact-sub">
+                <button type="button" class="inline-copy-btn" (click)="copyEmail()">
+                  <i class="fa-regular fa-copy"></i> Copy Email
+                </button>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-card glass-card">
+            <div class="contact-card-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="contact-card-text">
+              <h4>Response Time</h4>
+              <span class="contact-static">&lt; 24 Hours</span>
+              <p class="contact-sub">Direct inbox &amp; LinkedIn outreach</p>
+            </div>
+          </div>
+
+          <div class="contact-card glass-card">
+            <div class="contact-card-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="contact-card-text">
+              <h4>Location</h4>
+              <span class="contact-static">{{ profile.location }}</span>
+              <p class="contact-sub">{{ profile.university }}</p>
+            </div>
+          </div>
+
+          <!-- Instant Outreach Box -->
+          <div class="say-hello-box glass-card">
+            <div class="say-hello-header">
+              <i class="fa-solid fa-bolt text-accent"></i>
+              <span>Quick Outreach</span>
+            </div>
+            <p>Short on time? Send a one-click hello or download my CV.</p>
+            <button
+              (click)="sendQuickHello()"
+              [disabled]="quickHelloSent()"
+              class="btn btn-primary btn-block"
+            >
+              <i class="fa-solid fa-hand-peace"></i>
+              <span>{{ quickHelloSent() ? 'Hello Sent!' : 'Say Instant Hello' }}</span>
+            </button>
+            <div *ngIf="quickHelloSent()" class="quick-hello-response">
+              Thanks for visiting! Connect anytime via LinkedIn, GitHub, or the form.
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Form with Real Email Delivery -->
+        <div class="contact-form-col">
+          <form (submit)="submitContactForm(); $event.preventDefault()" class="contact-form glass-card" novalidate>
+            <div class="form-header-row">
+              <div>
+                <h3 class="form-title">Send Me an Email</h3>
+                <p class="form-sub">Routed via {{ contactService.getActiveProviderLabel() }} directly to {{ profile.email }}.</p>
+              </div>
+              <span class="relay-badge"><span class="status-dot"></span> Active</span>
+            </div>
+
+            <!-- Spam Honeypot (hidden from human users) -->
+            <input
+              type="text"
+              name="_honey"
+              [(ngModel)]="contactFormData.honeypot"
+              tabindex="-1"
+              autocomplete="off"
+              class="sr-only-honeypot"
+              aria-hidden="true"
+            />
+
+            <!-- Inquiry Type -->
+            <div class="form-group">
+              <label for="inquiryTypeSelect">Inquiry Type</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-briefcase input-icon"></i>
+                <select
+                  id="inquiryTypeSelect"
+                  name="inquiryType"
+                  [(ngModel)]="contactFormData.inquiryType"
+                  class="form-select"
+                >
+                  <option *ngFor="let t of inquiryTypes" [value]="t">{{ t }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Name Input -->
+            <div class="form-group">
+              <label for="nameInput">Your Name <span class="required">*</span></label>
+              <div class="input-wrapper" [class.input-error]="contactFormErrors.name">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input
+                  type="text"
+                  id="nameInput"
+                  name="name"
+                  [(ngModel)]="contactFormData.name"
+                  placeholder="e.g. Ananya Sharma"
+                  required
+                />
+              </div>
+              <span class="error-msg" *ngIf="contactFormErrors.name">{{ contactFormErrors.name }}</span>
+            </div>
+
+            <!-- Email Input -->
+            <div class="form-group">
+              <label for="emailInput">Your Email <span class="required">*</span></label>
+              <div class="input-wrapper" [class.input-error]="contactFormErrors.email">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input
+                  type="email"
+                  id="emailInput"
+                  name="email"
+                  [(ngModel)]="contactFormData.email"
+                  placeholder="e.g. ananya@company.com"
+                  required
+                />
+              </div>
+              <span class="error-msg" *ngIf="contactFormErrors.email">{{ contactFormErrors.email }}</span>
+            </div>
+
+            <!-- Subject Input -->
+            <div class="form-group">
+              <label for="subjectInput">Subject <span class="required">*</span></label>
+              <div class="input-wrapper" [class.input-error]="contactFormErrors.subject">
+                <i class="fa-solid fa-tag input-icon"></i>
+                <input
+                  type="text"
+                  id="subjectInput"
+                  name="subject"
+                  [(ngModel)]="contactFormData.subject"
+                  placeholder="e.g. Full-Stack / AI Engineer Role"
+                  required
+                />
+              </div>
+              <span class="error-msg" *ngIf="contactFormErrors.subject">{{ contactFormErrors.subject }}</span>
+            </div>
+
+            <!-- Message Input -->
+            <div class="form-group">
+              <label for="messageInput">Your Message <span class="required">*</span></label>
+              <div class="input-wrapper textarea-wrapper" [class.input-error]="contactFormErrors.message">
+                <i class="fa-regular fa-comment-dots input-icon textarea-icon"></i>
+                <textarea
+                  id="messageInput"
+                  name="message"
+                  rows="5"
+                  [(ngModel)]="contactFormData.message"
+                  placeholder="Share details about the opportunity, project scope, or timeline..."
+                  required
+                ></textarea>
+              </div>
+              <span class="error-msg" *ngIf="contactFormErrors.message">{{ contactFormErrors.message }}</span>
+            </div>
+
+            <!-- Delivery Result Banner -->
+            <div
+              *ngIf="contactSubmitBanner() as banner"
+              class="delivery-banner"
+              [class.success]="banner.ok"
+              [class.warning]="!banner.ok"
+            >
+              <div class="delivery-banner-text">
+                <i class="fa-solid" [ngClass]="banner.ok ? 'fa-circle-check' : 'fa-triangle-exclamation'"></i>
+                <span>{{ banner.text }}</span>
+              </div>
+              <div class="delivery-banner-actions">
+                <button
+                  *ngIf="banner.fallbackPayload"
+                  type="button"
+                  (click)="sendFallbackFormSubmit()"
+                  class="btn btn-primary btn-sm-fallback"
+                >
+                  <i class="fa-solid fa-paper-plane"></i> Send via FormSubmit
+                </button>
+                <a
+                  *ngIf="banner.fallbackMailto"
+                  [href]="banner.fallbackMailto"
+                  class="btn btn-outline btn-sm-fallback"
+                >
+                  <i class="fa-solid fa-envelope"></i> Open Email Client
+                </a>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="isSubmittingForm()"
+              class="btn btn-primary btn-submit"
+            >
+              <span *ngIf="!isSubmittingForm()">Send Message Now</span>
+              <span *ngIf="isSubmittingForm()"><i class="fa-solid fa-spinner fa-spin"></i> Dispatching Email...</span>
+              <i class="fa-solid fa-paper-plane" *ngIf="!isSubmittingForm()"></i>
+            </button>
+
+            <!-- Recent Local Receipt History -->
+            <div *ngIf="contactService.sentHistory().length > 0" class="sent-receipts">
+              <span class="receipt-title">Recent Messages Dispatched (This Browser):</span>
+              <div *ngFor="let rec of contactService.sentHistory() | slice:0:2" class="receipt-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>{{ rec.subject }} ({{ rec.timestamp }})</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer no-print">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a (click)="scrollToSection('home', $event)" href="#home" class="logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">{{ profile.brandHandle }}</span>
+          <span class="logo-accent">.dev</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        <p class="footer-tagline">{{ profile.fullName }} &bull; {{ profile.location }}</p>
+      </div>
+
+      <div class="footer-nav">
+        <a (click)="scrollToSection('home', $event)" href="#home">Home</a>
+        <a (click)="scrollToSection('experience', $event)" href="#experience">Experience</a>
+        <a (click)="scrollToSection('projects', $event)" href="#projects">Projects</a>
+        <a (click)="scrollToSection('github', $event)" href="#github">GitHub</a>
+        <a (click)="scrollToSection('skills', $event)" href="#skills">Skills</a>
+        <a (click)="scrollToSection('certifications', $event)" href="#certifications">Honors</a>
+        <a (click)="scrollToSection('contact', $event)" href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-socials">
+        <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a [href]="'mailto:' + profile.email" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 {{ profile.fullName }}. All rights reserved.</p>
+      <p class="footer-crafted">Angular 22 &bull; Live GitHub API &bull; Production Email Relay.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Circular Back to Top Button -->
+<button
+  (click)="scrollToTop()"
+  class="back-to-top no-print"
+  [class.visible]="showBackToTop()"
+  aria-label="Scroll back to top"
+  title="Back to Top"
+>
+  <svg class="progress-ring" width="48" height="48">
+    <circle
+      class="progress-ring__circle"
+      stroke="currentColor"
+      stroke-width="3"
+      fill="transparent"
+      r="20"
+      cx="24"
+      cy="24"
+      [style.strokeDashoffset]="125.66 - (scrollProgress() / 100) * 125.66"
+    />
+  </svg>
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<!-- Project Deep-Dive & Interactive Simulator Modal Overlay -->
+<div
+  class="modal-overlay no-print"
+  [class.open]="activeProjectModal() !== null"
+  (click)="closeProjectModal()"
+>
+  <div
+    *ngIf="activeProjectModal() as project"
+    class="project-modal active glass-card"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button (click)="closeProjectModal()" class="modal-close-btn" aria-label="Close modal">&times;</button>
+    <div class="modal-header">
+      <div class="modal-badge">{{ project.categoryLabel }}</div>
+      <h3 class="modal-title">{{ project.title }}</h3>
+      <p *ngIf="project.subtitle" class="modal-subtitle-text">{{ project.subtitle }}</p>
+      <div class="project-tags">
+        <span *ngFor="let tag of project.tags" class="p-tag">{{ tag }}</span>
+      </div>
+
+      <!-- Modal View Switcher Tabs -->
+      <div *ngIf="project.demoType" class="modal-tabs-bar">
+        <button
+          type="button"
+          class="modal-tab-btn"
+          [class.active]="activeModalTab() === 'overview'"
+          (click)="activeModalTab.set('overview')"
+        >
+          <i class="fa-solid fa-diagram-project"></i> Architecture &amp; Specs
+        </button>
+        <button
+          type="button"
+          class="modal-tab-btn"
+          [class.active]="activeModalTab() === 'demo'"
+          (click)="activeModalTab.set('demo')"
+        >
+          <i class="fa-solid fa-play"></i> Interactive Simulator
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <ng-container *ngIf="activeModalTab() === 'overview' || !project.demoType">
+        <h4>Overview</h4>
+        <p>{{ project.overview }}</p>
+
+        <h4>Architecture &amp; Design</h4>
+        <p>{{ project.architecture }}</p>
+
+        <h4>Key Engineering Highlights</h4>
+        <ul class="modal-features">
+          <li *ngFor="let feat of project.features">
+            <i class="fa-solid fa-circle-check"></i> {{ feat }}
+          </li>
+        </ul>
+
+        <div *ngIf="project.metrics" class="modal-metrics-grid">
+          <div *ngFor="let m of project.metrics" class="metric-card">
+            <div class="metric-val">{{ m.value }}</div>
+            <div class="metric-lbl">{{ m.label }}</div>
+          </div>
+        </div>
+      </ng-container>
+
+      <app-project-demo
+        *ngIf="activeModalTab() === 'demo' && project.demoType"
+        [demoType]="project.demoType"
+      ></app-project-demo>
+
+      <div class="modal-actions">
+        <a
+          [href]="project.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+        <button (click)="shareProjectLink(project)" class="btn btn-outline">
+          <i class="fa-solid fa-share-nodes"></i> Copy Deep Link
+        </button>
+        <button (click)="closeProjectModal()" class="btn btn-glass">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ATS Curriculum Vitae / Print-to-PDF Modal -->
+<app-resume-modal
+  [isOpen]="isResumeModalOpen()"
+  (close)="closeResumeModal()"
+  (downloadTxt)="downloadResumeTxt()"
+></app-resume-modal>
+
+<!-- Toast Notifications Container -->
+<div class="toast-container no-print">
+  <div
+    *ngFor="let toast of toasts()"
+    class="toast show"
+    [ngClass]="'toast-' + toast.type"
+    (click)="dismissToast(toast.id)"
+  >
+    <i class="fa-solid fa-circle-check" *ngIf="toast.type === 'success'"></i>
+    <i class="fa-solid fa-circle-info" *ngIf="toast.type === 'info'"></i>
+    <i class="fa-solid fa-triangle-exclamation" *ngIf="toast.type === 'warning'"></i>
+    <i class="fa-solid fa-circle-xmark" *ngIf="toast.type === 'error'"></i>
+    <span>{{ toast.text }}</span>
+  </div>
+</div>
