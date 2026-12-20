@@ -31,7 +31,7 @@ export const STATS_DATA: StatItem[] = [
   },
   {
     icon: 'fa-solid fa-trophy',
-    target: 5,
+    target: 6,
     plus: '+',
     label: 'Hackathon & Technical Honors',
     delay: '0.3s'
@@ -409,6 +409,14 @@ export const TIMELINE_DATA: TimelineItem[] = [
 ];
 
 export const CERTIFICATIONS_DATA: Certification[] = [
+  {
+    id: 'cert-mastercard',
+    title: 'Mastercard Cybersecurity Virtual Experience Program',
+    issuer: 'Mastercard / Forage',
+    date: 'Virtual Experience',
+    icon: 'fa-solid fa-shield-halved',
+    skills: ['Cybersecurity', 'Phishing Analysis', 'Threat Awareness', 'Security Controls']
+  },
   {
     id: 'cert-sih',
     title: 'Smart India Hackathon (SIH) — Phase 2 Shortlisted',

@@ -32,7 +32,7 @@ export interface PortfolioConfig {
 
 export const PORTFOLIO_CONFIG: PortfolioConfig = {
   profile: {
-    fullName: 'Sarvesh Makarand Nirhali',
+    fullName: 'Sarvesh Nirhali',
     shortName: 'Sarvesh Nirhali',
     brandHandle: 'Sarvesh',
     roleHeadline: 'Full-Stack & AI/LLM Engineer',

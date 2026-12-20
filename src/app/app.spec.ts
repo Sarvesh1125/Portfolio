@@ -27,12 +27,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render Sarvesh Makarand Nirhali headline and CV experience', async () => {
+  it('should render Sarvesh Nirhali headline and CV experience', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Sarvesh Makarand Nirhali');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Sarvesh Nirhali');
     expect(compiled.textContent).toContain('Ethara AI');
     expect(compiled.textContent).toContain('GeneGuard');
   });
@@ -160,5 +160,23 @@ describe('App', () => {
 
     app.closeResumeModal();
     expect(app.isResumeModalOpen()).toBe(false);
+  });
+
+  it('should include Mastercard Forage certification and support Winter/Christmas controls', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+
+    expect(
+      app.certifications.some((c) => c.title.includes('Mastercard Cybersecurity'))
+    ).toBe(true);
+
+    expect(app.snowfallEnabled()).toBe(true);
+    app.toggleSnowfall();
+    expect(app.snowfallEnabled()).toBe(false);
+
+    app.terminalInput = 'xmas';
+    app.executeTerminalCommand();
+    expect(app.snowfallEnabled()).toBe(true);
+    expect(app.currentAccent()).toBe('festive');
   });
 });

@@ -84,6 +84,68 @@ class CanvasParticle {
   }
 }
 
+class Snowflake {
+  x: number;
+  y: number;
+  radius: number;
+  speedY: number;
+  swayAmp: number;
+  swayFreq: number;
+  phase: number;
+  opacity: number;
+  isCrystal: boolean;
+
+  constructor(width: number, height: number, startAtTop = false) {
+    this.x = Math.random() * width;
+    this.y = startAtTop ? -Math.random() * 40 - 10 : Math.random() * height;
+    this.radius = Math.random() * 2.8 + 1.1;
+    this.speedY = Math.random() * 1.1 + 0.45;
+    this.swayAmp = Math.random() * 0.7 + 0.2;
+    this.swayFreq = Math.random() * 0.018 + 0.008;
+    this.phase = Math.random() * Math.PI * 2;
+    this.opacity = Math.random() * 0.55 + 0.35;
+    this.isCrystal = this.radius > 3.1 && Math.random() > 0.55;
+  }
+
+  update(width: number, height: number, tick: number): void {
+    this.y += this.speedY;
+    this.x += Math.sin(tick * this.swayFreq + this.phase) * this.swayAmp;
+
+    if (this.y > height + 12) {
+      this.y = -10;
+      this.x = Math.random() * width;
+    }
+    if (this.x > width + 10) this.x = -10;
+    if (this.x < -10) this.x = width + 10;
+  }
+
+  draw(ctx: CanvasRenderingContext2D, isLight: boolean): void {
+    ctx.save();
+    ctx.globalAlpha = isLight ? Math.min(this.opacity * 0.72, 0.55) : this.opacity;
+    const fill = isLight ? '#0284c7' : '#ffffff';
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = isLight ? '#0369a1' : '#e0f2fe';
+
+    if (this.isCrystal) {
+      ctx.translate(this.x, this.y);
+      ctx.lineWidth = 1;
+      const r = this.radius * 1.45;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i;
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+      }
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -101,6 +163,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   readonly profile = PORTFOLIO_CONFIG.profile;
 
   @ViewChild('particleCanvas') particleCanvasRef?: ElementRef<HTMLCanvasElement>;
+  @ViewChild('snowCanvas') snowCanvasRef?: ElementRef<HTMLCanvasElement>;
   @ViewChild('statsSectionRef') statsSectionRef?: ElementRef<HTMLElement>;
   @ViewChild('heroSectionRef') heroSectionRef?: ElementRef<HTMLElement>;
 
@@ -112,9 +175,10 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   readonly certifications: Certification[] = CERTIFICATIONS_DATA;
   readonly stats: StatItem[] = STATS_DATA;
 
-  // Theme & Styling Signals
+  // Theme, Winter & Styling Signals
   readonly currentTheme = signal<'dark' | 'light'>('dark');
-  readonly currentAccent = signal<'cyan' | 'violet' | 'emerald' | 'amber'>('cyan');
+  readonly currentAccent = signal<'cyan' | 'violet' | 'emerald' | 'amber' | 'festive'>('cyan');
+  readonly snowfallEnabled = signal(true);
 
   // Navigation & Scroll Signals
   readonly isScrolled = signal(false);
@@ -190,7 +254,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     {
       command: 'whoami',
       output: [
-        'Sarvesh Makarand Nirhali — Full-Stack & AI/LLM Engineer | Ahmednagar, India',
+        'Sarvesh Nirhali — Full-Stack & AI/LLM Engineer | Ahmednagar, India',
         'Experience: LLM Post Training Intern @ Ethara AI (Feb–May 2026)',
         'Type "help" to inspect projects, skills, GitHub repos, or open the ATS CV.'
       ]
@@ -242,6 +306,12 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   private isCanvasActive = true;
   private mouseCoords = { x: null as number | null, y: null as number | null, radius: 125 };
 
+  // Winter Snowfall State
+  private snowCtx?: CanvasRenderingContext2D | null;
+  private snowflakes: Snowflake[] = [];
+  private snowFrameId?: number;
+  private snowTick = 0;
+
   // Listeners / Observers
   private scrollSpyObserver?: IntersectionObserver;
   private statsObserver?: IntersectionObserver;
@@ -265,6 +335,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     if (!this.isBrowser) return;
 
     this.initCanvasConstellation();
+    this.initSnowfallCanvas();
     this.initIntersectionObservers();
   }
 
@@ -272,6 +343,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     if (!this.isBrowser) return;
 
     if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+    if (this.snowFrameId) cancelAnimationFrame(this.snowFrameId);
     if (this.typingTimeoutId) clearTimeout(this.typingTimeoutId);
     if (this.scrollListener) window.removeEventListener('scroll', this.scrollListener);
     if (this.resizeListener) window.removeEventListener('resize', this.resizeListener);
@@ -327,11 +399,21 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     const systemPrefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true;
     const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
 
-    const savedAccent = localStorage.getItem('portfolio-accent') as 'cyan' | 'violet' | 'emerald' | 'amber' | null;
+    const savedAccent = localStorage.getItem('portfolio-accent') as
+      | 'cyan'
+      | 'violet'
+      | 'emerald'
+      | 'amber'
+      | 'festive'
+      | null;
     const accent = savedAccent || 'cyan';
+
+    const savedSnow = localStorage.getItem('portfolio-snowfall');
+    const snowOn = savedSnow === null ? true : savedSnow === '1';
 
     this.setTheme(theme);
     this.setAccentColor(accent, false);
+    this.snowfallEnabled.set(snowOn);
   }
 
   toggleTheme(): void {
@@ -346,12 +428,42 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     localStorage.setItem('portfolio-theme', theme);
   }
 
-  setAccentColor(accent: 'cyan' | 'violet' | 'emerald' | 'amber', showNotice = true): void {
+  setAccentColor(accent: 'cyan' | 'violet' | 'emerald' | 'amber' | 'festive', showNotice = true): void {
     this.currentAccent.set(accent);
     document.documentElement.setAttribute('data-accent', accent);
     localStorage.setItem('portfolio-accent', accent);
     if (showNotice) {
       this.showToast(`Accent palette set to ${accent.toUpperCase()}`, 'info');
+    }
+  }
+
+  toggleSnowfall(): void {
+    this.setSnowfall(!this.snowfallEnabled());
+  }
+
+  setSnowfall(enabled: boolean, showNotice = true): void {
+    this.snowfallEnabled.set(enabled);
+    if (this.isBrowser) {
+      try {
+        localStorage.setItem('portfolio-snowfall', enabled ? '1' : '0');
+      } catch {
+        // Ignore storage restrictions
+      }
+      const canvas = this.snowCanvasRef?.nativeElement;
+      if (enabled && canvas) {
+        this.runSnowLoop(canvas);
+      } else {
+        if (this.snowFrameId) cancelAnimationFrame(this.snowFrameId);
+        if (canvas && this.snowCtx) {
+          this.snowCtx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+    }
+    if (showNotice) {
+      this.showToast(
+        enabled ? 'Winter snowfall & holiday lights enabled!' : 'Winter snowfall paused.',
+        'info'
+      );
     }
   }
 
@@ -370,9 +482,15 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     this.runCanvasLoop(canvasEl);
 
     this.resizeListener = () => {
-      if (!canvasEl) return;
-      this.resizeCanvas(canvasEl);
-      this.createParticles(canvasEl);
+      if (canvasEl) {
+        this.resizeCanvas(canvasEl);
+        this.createParticles(canvasEl);
+      }
+      const snowEl = this.snowCanvasRef?.nativeElement;
+      if (snowEl) {
+        this.resizeCanvas(snowEl);
+        this.createSnowflakes(snowEl);
+      }
     };
     window.addEventListener('resize', this.resizeListener);
 
@@ -380,12 +498,58 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       if (document.hidden) {
         this.isCanvasActive = false;
         if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+        if (this.snowFrameId) cancelAnimationFrame(this.snowFrameId);
       } else {
         this.isCanvasActive = true;
         this.runCanvasLoop(canvasEl);
+        const snowEl = this.snowCanvasRef?.nativeElement;
+        if (snowEl && this.snowfallEnabled()) {
+          this.runSnowLoop(snowEl);
+        }
       }
     };
     document.addEventListener('visibilitychange', this.visibilityListener);
+  }
+
+  private initSnowfallCanvas(): void {
+    const snowEl = this.snowCanvasRef?.nativeElement;
+    if (!snowEl) return;
+
+    this.snowCtx = snowEl.getContext('2d');
+    if (!this.snowCtx) return;
+
+    this.resizeCanvas(snowEl);
+    this.createSnowflakes(snowEl);
+    if (this.snowfallEnabled()) {
+      this.runSnowLoop(snowEl);
+    }
+  }
+
+  private createSnowflakes(canvas: HTMLCanvasElement): void {
+    this.snowflakes = [];
+    const count = Math.min(Math.max(Math.floor(canvas.width / 16), 45), 110);
+    for (let i = 0; i < count; i++) {
+      this.snowflakes.push(new Snowflake(canvas.width, canvas.height, false));
+    }
+  }
+
+  private runSnowLoop(canvas: HTMLCanvasElement): void {
+    const animateSnow = () => {
+      if (!this.snowfallEnabled() || !this.snowCtx) return;
+      this.snowTick++;
+      this.snowCtx.clearRect(0, 0, canvas.width, canvas.height);
+      const isLight = this.currentTheme() === 'light';
+
+      for (let i = 0; i < this.snowflakes.length; i++) {
+        this.snowflakes[i].update(canvas.width, canvas.height, this.snowTick);
+        this.snowflakes[i].draw(this.snowCtx, isLight);
+      }
+
+      this.snowFrameId = requestAnimationFrame(animateSnow);
+    };
+
+    if (this.snowFrameId) cancelAnimationFrame(this.snowFrameId);
+    this.snowFrameId = requestAnimationFrame(animateSnow);
   }
 
   private resizeCanvas(canvas: HTMLCanvasElement): void {
@@ -717,11 +881,13 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
           '  projects         - Flagship projects (GeneGuard, SupplyGuard, EdTech MVP)',
           '  github           - Inspect live synced GitHub repositories',
           '  education        - Sanjivani University B.Tech CSE details',
-          '  achievements     - SIH Phase 2, MongoDB, NASSCOM, NPTEL',
+          '  achievements     - Mastercard Forage, SIH Phase 2, MongoDB, NASSCOM, NPTEL',
           '  contact          - Email, LinkedIn & GitHub',
-          '  cv               - Open ATS Resume / Print-to-PDF viewer',
-          '  theme <palette>  - cyan | violet | emerald | amber',
+          '  cv               - Open PDF Resume viewer',
+          '  theme <palette>  - cyan | violet | emerald | amber | festive',
           '  mode <theme>     - dark | light',
+          '  snow <on|off>    - Toggle Winter snowfall & Christmas lights',
+          '  xmas             - Holiday greeting & festive mode',
           '  clear            - Clear terminal output',
           '  sudo hire        - Fast-track hiring simulation'
         ];
@@ -797,6 +963,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       case 'certifications':
         output = [
           'ACHIEVEMENTS & CERTIFICATIONS:',
+          '  • Mastercard Cybersecurity virtual experience program on Forage',
           '  • Shortlisted at the inter-college stage of Smart India Hackathon (SIH) for Phase 2',
           '  • Participated in a national-level conference and a technical workshop',
           '  • MongoDB Certification',
@@ -822,16 +989,47 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
         break;
 
       case 'theme': {
-        const palette = args[0] as 'cyan' | 'violet' | 'emerald' | 'amber';
-        if (['cyan', 'violet', 'emerald', 'amber'].includes(palette)) {
+        const palette = args[0] as 'cyan' | 'violet' | 'emerald' | 'amber' | 'festive';
+        if (['cyan', 'violet', 'emerald', 'amber', 'festive'].includes(palette)) {
           this.setAccentColor(palette);
           output = [`Accent palette switched to: ${palette.toUpperCase()}`];
         } else {
-          output = ['Usage: theme <cyan | violet | emerald | amber>'];
+          output = ['Usage: theme <cyan | violet | emerald | amber | festive>'];
           isError = true;
         }
         break;
       }
+
+      case 'snow': {
+        const action = args[0];
+        if (action === 'on') {
+          this.setSnowfall(true);
+          output = ['Winter snowfall & holiday lights enabled!'];
+        } else if (action === 'off') {
+          this.setSnowfall(false);
+          output = ['Winter snowfall paused.'];
+        } else {
+          this.toggleSnowfall();
+          output = [`Winter snowfall toggled ${this.snowfallEnabled() ? 'ON' : 'OFF'}.`];
+        }
+        break;
+      }
+
+      case 'xmas':
+      case 'christmas':
+        this.setSnowfall(true, false);
+        this.setAccentColor('festive', false);
+        output = [
+          '        ★        ',
+          '       /\\       ',
+          '      /o \\      ',
+          '     / *  \\     Merry Christmas & Happy Holidays from Sarvesh!',
+          '    /o  *  \\    Winter Snowfall & Festive Holiday Theme activated.',
+          '   /________\\   ',
+          '       ||       '
+        ];
+        this.showToast('Merry Christmas & Happy Holidays!', 'success', 4500);
+        break;
 
       case 'mode': {
         const mode = args[0] as 'dark' | 'light';
@@ -1063,6 +1261,7 @@ Sanjivani University (Kopargaon)
 B.Tech. Computer Science and Engineering (2024 - 2028)
 
 ACHIEVEMENTS AND ACTIVITIES
+• Mastercard Cybersecurity virtual experience program on Forage
 • Shortlisted at the inter-college stage of Smart India Hackathon for Phase 2.
 • Participated in a national-level conference and a workshop.
 • MongoDB Certification

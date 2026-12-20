@@ -590,6 +590,24 @@ interface EdTechQuestion {
         border-color: #ef4444;
         background: rgba(239, 68, 68, 0.15);
       }
+      :host-context([data-theme="light"]) .demo-shell {
+        background: #f8fafc;
+        border-color: rgba(15, 23, 42, 0.15);
+      }
+      :host-context([data-theme="light"]) .demo-panel,
+      :host-context([data-theme="light"]) .ripple-node,
+      :host-context([data-theme="light"]) .quiz-opt-btn,
+      :host-context([data-theme="light"]) .demo-chip {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.14);
+        color: #1e293b;
+      }
+      :host-context([data-theme="light"]) .demo-chip.active {
+        color: #ffffff;
+      }
+      :host-context([data-theme="light"]) .shap-bar-track {
+        background: #e2e8f0;
+      }
       @media (max-width: 720px) {
         .demo-split-grid {
           grid-template-columns: 1fr;

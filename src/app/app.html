@@ -11,6 +11,9 @@
 <!-- Interactive Canvas Particle Constellation -->
 <canvas #particleCanvas id="particleCanvas" class="particle-canvas no-print"></canvas>
 
+<!-- Winter Snowfall Overlay Canvas -->
+<canvas #snowCanvas id="snowCanvas" class="snow-canvas no-print" [class.snow-hidden]="!snowfallEnabled()"></canvas>
+
 <!-- Top Navigation Bar -->
 <header class="navbar no-print" [class.scrolled]="isScrolled()">
   <div class="nav-container">
@@ -19,6 +22,9 @@
       <span class="logo-text">{{ profile.brandHandle }}</span>
       <span class="logo-accent">.dev</span>
       <span class="logo-bracket">/&gt;</span>
+      <span *ngIf="snowfallEnabled()" class="festive-logo-badge" title="Winter &amp; Christmas Edition">
+        <i class="fa-solid fa-tree"></i>
+      </span>
     </a>
 
     <!-- Desktop Navigation Links -->
@@ -87,6 +93,14 @@
       >
         <i class="fa-solid fa-envelope"></i> Contact
       </a>
+      <button
+        type="button"
+        (click)="openResumeModal(); closeMobileMenu()"
+        class="nav-link nav-cv-pill"
+        title="View, Print &amp; Download Resume PDF"
+      >
+        <i class="fa-solid fa-file-pdf"></i> CV / Print
+      </button>
     </nav>
 
     <!-- Header Action Controls -->
@@ -117,7 +131,25 @@
           (click)="setAccentColor('amber')"
           aria-label="Amber theme"
         ></button>
+        <button
+          class="accent-dot festive"
+          [class.active]="currentAccent() === 'festive'"
+          (click)="setAccentColor('festive')"
+          aria-label="Christmas Festive theme"
+          title="Christmas Holiday Palette"
+        ></button>
       </div>
+
+      <!-- Winter Snowfall & Holiday Lights Toggle -->
+      <button
+        (click)="toggleSnowfall()"
+        class="theme-toggle snow-toggle"
+        [class.active]="snowfallEnabled()"
+        [attr.aria-label]="snowfallEnabled() ? 'Pause Winter Snowfall' : 'Enable Winter Snowfall'"
+        title="Toggle Winter Snowfall & Holiday Lights"
+      >
+        <i class="fa-solid fa-snowflake" [class.fa-spin]="snowfallEnabled()"></i>
+      </button>
 
       <!-- Dark / Light Theme Toggle Button -->
       <button
@@ -128,12 +160,6 @@
       >
         <i class="fa-solid fa-moon moon-icon" *ngIf="currentTheme() === 'dark'"></i>
         <i class="fa-solid fa-sun sun-icon" *ngIf="currentTheme() === 'light'"></i>
-      </button>
-
-      <!-- Interactive ATS Resume / PDF Button -->
-      <button (click)="openResumeModal()" class="btn btn-outline nav-cta" title="View & Save PDF CV">
-        <i class="fa-solid fa-file-pdf"></i>
-        <span>CV / PDF</span>
       </button>
 
       <!-- Mobile Hamburger Toggle -->
@@ -148,6 +174,26 @@
         <span class="bar"></span>
       </button>
     </div>
+  </div>
+
+  <!-- Festive Christmas String Lights -->
+  <div *ngIf="snowfallEnabled()" class="christmas-lights-garland" aria-hidden="true">
+    <span class="light-bulb bulb-red"></span>
+    <span class="light-bulb bulb-gold"></span>
+    <span class="light-bulb bulb-green"></span>
+    <span class="light-bulb bulb-ice"></span>
+    <span class="light-bulb bulb-red"></span>
+    <span class="light-bulb bulb-gold"></span>
+    <span class="light-bulb bulb-green"></span>
+    <span class="light-bulb bulb-ice"></span>
+    <span class="light-bulb bulb-red"></span>
+    <span class="light-bulb bulb-gold"></span>
+    <span class="light-bulb bulb-green"></span>
+    <span class="light-bulb bulb-ice"></span>
+    <span class="light-bulb bulb-red"></span>
+    <span class="light-bulb bulb-gold"></span>
+    <span class="light-bulb bulb-green"></span>
+    <span class="light-bulb bulb-ice"></span>
   </div>
 </header>
 
@@ -229,7 +275,7 @@
           </div>
           <div class="code-card-body">
             <pre><code><span class="code-keyword">export const</span> <span class="code-var">engineer</span> = &#123;
-  <span class="code-prop">name</span>: <span class="code-string">"Sarvesh Makarand Nirhali"</span>,
+  <span class="code-prop">name</span>: <span class="code-string">"Sarvesh Nirhali"</span>,
   <span class="code-prop">location</span>: <span class="code-string">"Ahmednagar, India"</span>,
   <span class="code-prop">internship</span>: <span class="code-string">"Ethara AI — LLM Post Training"</span>,
   <span class="code-prop">education</span>: <span class="code-string">"Sanjivani Univ. (B.Tech CSE)"</span>,
@@ -241,17 +287,11 @@
   <span class="code-prop">flagships</span>: [<span class="code-string">"GeneGuard"</span>, <span class="code-string">"SupplyGuard"</span>, <span class="code-string">"EdTech MVP"</span>]
 &#125;;</code></pre>
           </div>
-          <div class="floating-pill pill-1">
-            <i class="fa-brands fa-react"></i> React &amp; Next.js
-          </div>
-          <div class="floating-pill pill-2">
-            <i class="fa-solid fa-brain"></i> Gemini &amp; LLM Eval
-          </div>
-          <div class="floating-pill pill-3">
-            <i class="fa-solid fa-database"></i> PostgreSQL &amp; Neon
-          </div>
-          <div class="floating-pill pill-4">
-            <i class="fa-brands fa-aws"></i> AWS EC2 / S3
+          <div class="code-card-stack-bar">
+            <span class="stack-chip"><i class="fa-brands fa-react"></i> React &amp; Next.js</span>
+            <span class="stack-chip"><i class="fa-solid fa-brain"></i> Gemini &amp; LLM Eval</span>
+            <span class="stack-chip"><i class="fa-solid fa-database"></i> PostgreSQL &amp; Neon</span>
+            <span class="stack-chip"><i class="fa-brands fa-aws"></i> AWS EC2 / S3</span>
           </div>
         </div>
       </div>
@@ -291,7 +331,7 @@
         <span class="section-eyebrow">Interactive Shell</span>
         <h2 class="section-title">Developer <span class="gradient-text">CLI Terminal</span></h2>
         <div class="section-line"></div>
-        <p class="section-subtitle">Query experience, live GitHub repos, projects, or open the ATS PDF CV directly via commands (supports ArrowUp/Down history).</p>
+        <p class="section-subtitle">Query experience, live GitHub repos, projects, or open the PDF Resume directly via commands (supports ArrowUp/Down history).</p>
       </div>
 
       <div class="terminal-window glass-card">
@@ -346,6 +386,7 @@
             <button (click)="terminalInput = 'projects'; executeTerminalCommand()" class="term-pill">projects</button>
             <button (click)="terminalInput = 'github'; executeTerminalCommand()" class="term-pill">github</button>
             <button (click)="terminalInput = 'cv'; executeTerminalCommand()" class="term-pill">cv</button>
+            <button (click)="terminalInput = 'xmas'; executeTerminalCommand()" class="term-pill winter-pill">xmas</button>
             <button (click)="terminalInput = 'sudo hire'; executeTerminalCommand()" class="term-pill highlight-pill">sudo hire</button>
           </div>
         </div>
@@ -856,7 +897,7 @@
             </button>
             <button (click)="openResumeModal()" class="btn btn-outline">
               <i class="fa-solid fa-file-pdf"></i>
-              <span>Open ATS CV / PDF</span>
+              <span>View / Save PDF CV</span>
             </button>
           </div>
         </div>
@@ -1200,7 +1241,12 @@
 
     <div class="footer-bottom">
       <p>&copy; 2026 {{ profile.fullName }}. All rights reserved.</p>
-      <p class="footer-crafted">Angular 22 &bull; Live GitHub API &bull; Production Email Relay.</p>
+      <p class="footer-crafted">
+        <span *ngIf="snowfallEnabled()" class="footer-holiday-note">
+          <i class="fa-solid fa-snowflake"></i> Happy Holidays &amp; Winter 2026 &bull;
+        </span>
+        Angular 22 &bull; Live GitHub API &bull; Production Email Relay.
+      </p>
     </div>
   </div>
 </footer>
